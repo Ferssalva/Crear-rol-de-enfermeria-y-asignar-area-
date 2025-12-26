@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Turnos | Casa Alivio del Sufrimiento</title>
+    <link rel="stylesheet" href="diseño_turno.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo-container">
+        <img src="logo_hos.png" alt="Logo Casa Alivio del Sufrimiento" class="logo-img">
+        <h1>Casa Alivio del Sufrimiento</h1>
+    </div>
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Personal</a>
+        <a href="#" class="active">Administrador</a>
+    </nav>
+</header>
+
+    <main class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Asignar Turno de Enfermería</h2>
+                <p>Módulo de gestión para el cumplimiento de normativas y carga horaria .</p>
+            </div>
+
+            <form id="turnoForm">
+                <div class="input-group">
+                    <label for="idEnfermero">Identificador / ID Enfermero(a)</label>
+                    <input type="text" id="idEnfermero" placeholder="Ingrese ID para integrar datos..." required>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label for="tipoTurno">Tipo de Turno</label>
+                        <select id="tipoTurno" required>
+                            <option value="">Seleccione turno</option>
+                            <option value="manana">Mañana (07:00 - 14:00)</option>
+                            <option value="tarde">Tarde (14:00 - 21:00)</option>
+                            <option value="noche">Noche (21:00 - 07:00)</option>
+                            <option value="guardia">Guardia (24 Horas)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="area">Área o Servicio</label>
+                        <select id="area" required>
+                            <option value="">Seleccione área</option>
+                            <option value="urgencias">Urgencias</option>
+                            <option value="urgencias">Consulta Externa</option>
+                            <option value="urgencias">Hospitalización</option>
+                            <option value="urgencias">Quirófano</option>
+                            <option value="uci">Unidades de Cuidados Intensivos (UCI)</option>
+                            <option value="pediatria">Cardiología</option>
+                            <option value="urgencias">Oncología</option>
+                            <option value="urgencias">Neurología</option>
+                            <option value="geriatria">Otorrinolaringología</option>
+                            <option value="urgencias">Otras Especialidades</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label for="fechaInicio">Fecha de Inicio</label>
+                        <input type="date" id="fechaInicio" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="fechaFin">Fecha de Fin</label>
+                        <input type="date" id="fechaFin" required>
+                    </div>
+                </div>
+
+                <div class="alert-info">
+                    <strong>Nota:</strong> El sistema validará automáticamente la carga mensual y periodos de descanso.
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary">Registrar / Modificar Turno</button>
+                    <button type="reset" class="btn-secondary">Limpiar Datos</button>
+                </div>
+
+                <section class="view-container">
+    <div class="view-header">
+        <h3>Consulta de Cuadrante </h3>
+        <div class="filters">
+            <input type="text" placeholder="Buscar por Enfermero/a..." id="searchNurse">
+            <select id="periodView">
+                <option value="dia">Vista Diaria</option>
+                <option value="semana" selected>Vista Semanal</option>
+                <option value="mes">Vista Mensual</option>
+            </select>
+            <button class="btn-filter">Filtrar</button>
+        </div>
+    </div>
+    
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID / Enfermero(a)</th>
+                    <th>Área / Servicio</th>
+                    <th>Tipo de Turno</th>
+                    <th>Horario Aplicado</th>
+                    <th>Estado de Carga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ID-405 - Ana López</td>
+                    <td>Urgencias</td>
+                    <td>Mañana</td>
+                    <td>07:00 - 14:00</td>
+                    <td><span class="status-ok">✔ Equitativa</span></td>
+                </tr>
+                <tr>
+                    <td>ID-210 - Carlos Ruiz</td>
+                    <td>UCI</td>
+                    <td>Noche</td>
+                    <td>21:00 - 07:00</td>
+                    <td><span class="status-ok">✔ Equitativa</span></td>
+                </tr>
+                <tr>
+                    <td>ID-332 - Elena Marín</td>
+                    <td>Pediatría</td>
+                    <td>Guardia</td>
+                    <td>24 Horas</td>
+                    <td><span class="status-alert">⚠ Límite Carga </span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>
